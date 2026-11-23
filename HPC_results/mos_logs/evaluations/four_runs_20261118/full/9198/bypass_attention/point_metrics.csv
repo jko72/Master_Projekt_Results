@@ -1,0 +1,2 @@
+n_scans,tp_moving,fp_moving,fn_moving,tn_static,n_gt_valid,n_points,fallback_points,point_moving_iou,point_moving_precision,point_moving_recall,point_moving_f1,point_static_iou,point_miou
+4071,933669,323868,730452,484195666,486183655,499079562,0,0.4696550131816625,0.7424584723948481,0.5610583605398887,0.6391364081627624,0.9978272642340684,0.7337411387078654

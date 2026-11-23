@@ -1,0 +1,2 @@
+sequence,n_scans,num_bootstrapped_frames,tp_moving,fp_moving,fn_moving,tn_static,n_gt_valid,n_points,fallback_points,point_moving_iou,point_moving_precision,point_moving_recall,point_moving_f1,point_static_iou,point_miou
+08,4071,22,933665,323872,730456,484195662,486183655,499079562,0,0.46965205611890987,0.7424552915739259,0.5610559568685209,0.6391336699914911,0.997827247765631,0.7337396519422704

@@ -1,0 +1,153 @@
+dataset_path: /hpc/SemanticKitti/dataset/sequences
+model_params:
+  grid_height: 64
+  grid_width: 2048
+  FOV_UP: 3.0
+  FOV_DOWN: -25.0
+  min_range: 0.0
+  max_range: null
+mos_data_params:
+  input_mode: range_xyz_intensity
+  normalization: paper_normalization
+  previous_offsets:
+  - 8
+  scan_rate_hz: 10.0
+  mos_label_folder: mos_labels_2048_lmnet_v1
+  ignore_index: -1
+  train_sequences:
+  - '00'
+  - '01'
+  - '02'
+  - '03'
+  - '04'
+  - '05'
+  - '06'
+  - '07'
+  - 09
+  - '10'
+  val_sequences:
+  - 08
+  test_sequences:
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  - '15'
+  - '16'
+  - '17'
+  - '18'
+  - '19'
+  - '20'
+  - '21'
+  projection_mode: lmnet
+  alignment_version: lmnet_v1
+  online_validation_labels: true
+mos_model_params:
+  name: salsanext_temporal_e2e
+  in_channels: 5
+  num_classes: 2
+  dropout: 0.2
+  attention_heads: 8
+  radius: 1
+  compare_channels: 64
+  fusion: bottleneck_only
+  backbone_variant: mfmos_motion
+  gamma_init: 0.001
+  temporal_skip2: false
+mos_label_params:
+  enabled: false
+  mode: precompute
+  folder_name: mos_labels_2048_lmnet_v1
+  ignore_index: -1
+  static_index: 0
+  moving_index: 1
+  overwrite: false
+  min_range: 0.0
+  max_range: null
+  label_mapping: semantickitti_mos
+mos_train_params:
+  temporal_usage_tracking:
+    enabled: true
+    every_n_batches: 20
+  loss:
+    type: ce_lovasz
+    lovasz_weight: 1.0
+    lovasz_classes: present
+    lovasz_per_image: false
+  seed: 42
+  deterministic: false
+  batch_size: 8
+  num_workers: 4
+  optimizer: sgd
+  learning_rate: 0.01
+  weight_decay: 0.0001
+  scheduler: lmnet
+  write_sample_logs: false
+  clip_grad_norm: 0.0
+  static_class_weight: 1.0
+  moving_class_weight: 1.0
+  gradient_accumulation: 2
+  amp: false
+  amp_dtype: float16
+  pretrained_path: null
+  momentum: 0.9
+  checkpoint_metric: mean_iou
+  max_updates: 500
+  warmup_updates: 100
+  lr_decay_reference_updates: 1000
+  lr_decay_factor: 0.99
+mos_log_params:
+  log_root: /hpc/logs/history_testbed_controls_v2
+  run_name: synthetic-balanced_full-B0-seed42-job11036
+  use_tensorboard: false
+mos_augmentation:
+  enabled: false
+  azimuth_rotation:
+    enabled: false
+    probability: 0.5
+  historical_point_dropout:
+    enabled: false
+    probability: 0.5
+    max_dropout_ratio: 0.1
+  intensity_jitter:
+    enabled: false
+    probability: 0.5
+    std: 0.02
+  mode: none
+history_testbed_loss:
+  name: balanced_full
+  class_weights:
+  - 1.0
+  - 1.0
+  supervision_region: full_frame
+  loss: same CE + Lovasz as baseline; only class weights / supervision region change
+history_testbed:
+  manifest: experiments/history_usage/data_v1/manifest.json
+  variant: B0
+  loss_protocol: balanced_full
+  kind: synthetic
+  output: /hpc/logs/history_testbed_controls_v2/synthetic-balanced_full-B0-seed42-job11036
+  device: cuda
+  dataset_path: null
+  seed: 42
+  updates: 500
+  eval_every: 100
+  warmup_updates: 100
+  decay_updates: 1000
+  batch_size: 8
+  accumulation: 2
+  eval_batch_size: 8
+  workers: 4
+  diagnostic_count: 64
+  cache_dir: /experiment-cache
+  synthetic_pairs: 64
+  synthetic_val_pairs: 16
+  smoke: false
+  schema_version: 1
+  manifest_sha256: 545909ea9e19e7a9597e2c4419386dca6ef80015de46595520962bf691e0b5ad
+  effective_batch: 16
+  metric_domain: projected pixels
+  model_family: salsanext
+  primary_metric: object_accuracy_and_paired_scene_decisions
+  train_metric_domain: full_frame
+  current_only_bn: Current and History jointly
