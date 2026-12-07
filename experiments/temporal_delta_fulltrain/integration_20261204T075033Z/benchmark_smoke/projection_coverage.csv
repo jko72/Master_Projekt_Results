@@ -1,0 +1,3 @@
+sequence,frame,n_points,history_available,history_used,invalid_points,fallback_points,coverage_rate,postprocess_seconds
+08,000000,123389,[False],[False],0,0,1.0,0.02183056896319613
+08,000001,123433,[False],[False],0,0,1.0,0.020046832971274853

@@ -1,0 +1,171 @@
+dataset_path: data/datasets/SemanticKitti/dataset/sequences
+model_params:
+  grid_height: 64
+  grid_width: 2048
+  FOV_UP: 3.0
+  FOV_DOWN: -25.0
+  min_range: 0.0
+  max_range: null
+mos_data_params:
+  input_mode: range_xyz_intensity
+  normalization: paper_normalization
+  previous_offsets:
+  - 8
+  scan_rate_hz: 10.0
+  mos_label_folder: mos_labels_2048_lmnet_v1
+  ignore_index: -1
+  train_sequences:
+  - '00'
+  - '01'
+  - '02'
+  - '03'
+  - '04'
+  - '05'
+  - '06'
+  - '07'
+  - 09
+  - '10'
+  val_sequences:
+  - 08
+  test_sequences:
+  - '11'
+  - '12'
+  - '13'
+  - '14'
+  - '15'
+  - '16'
+  - '17'
+  - '18'
+  - '19'
+  - '20'
+  - '21'
+  projection_mode: lmnet
+  alignment_version: lmnet_v1
+  online_validation_labels: true
+mos_model_params:
+  name: salsanext_temporal_delta
+  backbone_variant: legacy
+  in_channels: 5
+  num_classes: 2
+  dropout: 0.1
+  attention_heads: 8
+  radius: 2
+  compare_channels: 64
+  temporal_fusion: cross_attention
+mos_augmentation:
+  enabled: true
+  azimuth_rotation:
+    enabled: false
+    probability: 0.5
+  historical_point_dropout:
+    enabled: false
+    probability: 0.5
+    max_dropout_ratio: 0.1
+  intensity_jitter:
+    enabled: false
+    probability: 0.5
+    std: 0.02
+  mode: lmnet
+mos_auxiliary:
+  enabled: false
+  task: movable
+  loss_weight: 1.0
+  movable:
+    class_weights:
+    - 1.07047068699
+    - 20.55648005566
+    loss:
+      type: ce_lovasz
+      lovasz_weight: 1.0
+      lovasz_classes: present
+      lovasz_per_image: false
+    ignore_index: -1
+  inference:
+    use_auxiliary_output: false
+mos_train_params:
+  seed: 42
+  deterministic: false
+  epochs: 1
+  batch_size: 2
+  gradient_accumulation: 8
+  num_workers: 2
+  optimizer: sgd
+  learning_rate: 0.01
+  weight_decay: 0.0001
+  momentum: 0.9
+  scheduler: lmnet
+  warmup_epochs: 1
+  lr_decay_per_epoch: 0.99
+  write_sample_logs: false
+  clip_grad_norm: 0.0
+  static_class_weight: 1.0209899532210003
+  moving_class_weight: 296.43707590294014
+  amp: false
+  amp_dtype: float16
+  pretrained_path: null
+  checkpoint_metric: mean_iou
+  loss:
+    type: ce_lovasz
+    lovasz_weight: 1.0
+    lovasz_classes: present
+    lovasz_per_image: false
+mos_log_params:
+  log_root: experiments/temporal_delta_fulltrain/integration_20261204T075033Z/smoke_accumulation
+  run_name: temporal_delta_off8_64x2048
+  use_tensorboard: true
+mos_history_validation:
+  frame_manifest: experiments/temporal_c_seq08/run_20261202T153453Z/frame_donor_manifest.json
+run_metadata:
+  world_size: 1
+  batch_size_per_gpu: 2
+  effective_global_batch_size: 16
+  slurm_job_id: null
+  cli_args:
+    cfg_path: src/configs/mos_semanticKitti_temporal_delta_fullres.yaml
+    pretrained_path: null
+    resume: null
+    log_root: experiments/temporal_delta_fulltrain/integration_20261204T075033Z/smoke_accumulation
+    dataset_root: null
+    device: cuda
+    epochs: 1
+    batch_size: null
+    num_workers: null
+    max_batches: 8
+    dry_run: false
+    diagnose_delta_training: true
+    diagnose_validation: false
+  model_options:
+    movable_branch: shared_decoder
+    semantic_fusion: none
+  reference_commit: 4f2e96f46f5ac267cf00e404ec94514f91ebfbf1
+  comparison_deviations:
+  - epochs_100_instead_of_150
+  - batch_size
+  - gradient_accumulation
+  git_commit: bbba3548bf998b711e77d04cd9f469d04001ab2a
+  source_sha256:
+    tools/train_temporal_mos_e2e.py: 327f62025e4a1bdb64d0fc92157c291ae36054d08d625519293721b0866fedc7
+    src/mos_models/salsanext_temporal_delta.py: 9bce07f10f5dddfee2c99eceae1058a44d374377d4ed62b517a8c53f4f7ad2e5
+    src/models/range_view_local_temporal_attention.py: 23c46ebeccf8c7d771046e63ab1fb11a86d399d706615c2a529a8fc4129fd754
+    tools/temporal_delta_history.py: c5f67e435acbdc93486bd53b825ecf922591971c651e04b5dd7f7c0df77b6a14
+    tools/temporal_c_seq08_data.py: 53ccf09cf62e712ae9bcd4a76489aa1e45f05eab5444010a85323e9326c34ecf
+    tools/evaluate_mos_benchmark.py: 00487191979c084aa519ed35cc69c11c18949e1f2dd0ceac1cfc4facd5715eb3
+  delta:
+    grid:
+    - 8
+    - 256
+    stride: 8
+    radius: 2
+    maximum_center_distance_input_pixels: 16
+    horizontal_angle_degrees: 2.8125
+    vertical_angle_degrees: 7.0
+    current_skip_connections: false
+    gamma_used: false
+  seed: 42
+  train_frames: 19050
+  val_frames: 4063
+  updates_per_epoch: 1
+  warmup_updates: 1
+  microbatch_batchnorm_frames: 4
+  batchnorm_note: BN uses only the Current and History within each microbatch; accumulation
+    preserves the optimizer batch.

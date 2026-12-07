@@ -1,0 +1,4 @@
+event,epoch,optimizer_updates,mode,frames,tp_moving,fp_moving,fn_moving,tn_static,n_gt_valid,point_moving_iou,point_moving_precision,point_moving_recall,point_moving_f1,point_static_iou,point_miou,average_precision
+initial,0,0,full,4,0,0,11705,459907,471612,0.0,0.0,0.0,0.0,0.9751808690194482,0.4875904345097241,0.03017020288472754
+initial,0,0,mask_history,4,0,0,11705,459907,471612,0.0,0.0,0.0,0.0,0.9751808690194482,0.4875904345097241,0.024249746613633622
+initial,0,0,alternate_history,4,0,0,11705,459907,471612,0.0,0.0,0.0,0.0,0.9751808690194482,0.4875904345097241,0.020824700997436062

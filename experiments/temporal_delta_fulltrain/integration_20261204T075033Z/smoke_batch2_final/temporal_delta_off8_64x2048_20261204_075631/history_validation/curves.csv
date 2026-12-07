@@ -1,0 +1,3 @@
+event,epoch,optimizer_updates,correct_iou,correct_ap,correct_minus_alternate_history_iou_pp,correct_minus_alternate_history_tp,correct_minus_alternate_history_fp,correct_minus_mask_history_iou_pp,correct_minus_mask_history_tp,correct_minus_mask_history_fp
+initial,0,0,0.0,0.03017505669265862,0.0,0,0,0.0,0,0
+epoch_end,1,1,0.0,0.029670596212588704,0.0,0,0,0.0,0,0

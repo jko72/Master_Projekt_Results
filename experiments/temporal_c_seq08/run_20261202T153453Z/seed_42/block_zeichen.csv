@@ -1,0 +1,7 @@
+seed,subset,comparison,left_variant,n_blocks,n_without_moving_gt,positive,zero,negative,moving_blocks,moving_positive,moving_zero,moving_negative,removed_positive_blocks,delta_iou_without_top_three_positive_blocks_pp
+42,other,architecture,C_8x64,41,4,15,18,8,37,15,14,8,"000000,001600,004000",-0.021805932033167746
+42,other,matching_history,C_4x32,41,4,9,17,15,37,9,13,15,"000000,002900,004000",-0.03729869773898603
+42,other,matching_history,C_8x64,41,4,16,16,9,37,16,12,9,"000100,001600,004000",0.41354418458994097
+42,all,architecture,C_8x64,41,4,15,18,8,37,15,14,8,"000000,001600,004000",-0.011657106104710942
+42,all,matching_history,C_4x32,41,4,9,17,15,37,9,13,15,"000000,002900,004000",-0.025655930180723367
+42,all,matching_history,C_8x64,41,4,16,16,9,37,16,12,9,"000100,001600,004000",0.44449016468265906

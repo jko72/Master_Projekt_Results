@@ -1,0 +1,2 @@
+epoch,optimizer_update,lr_used,next_lr
+1,1,0.01,0.01

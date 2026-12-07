@@ -1,0 +1,3 @@
+arm,model,against,iou_pp,tp,fp
+A,salsanext_temporal_delta,mask_history,24.15485418435502,17143,-16423
+A,salsanext_temporal_delta,alternate_history,37.849111273649626,3003,-1392716
