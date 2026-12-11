@@ -1,0 +1,10 @@
+arm,model,against,iou_pp,tp,fp,ring_fp,central_delta_identical
+A,salsanext_temporal_delta,mask_history,28.865578755107812,472114,-1180653,,
+A,salsanext_temporal_delta,alternate_history,43.4100163172251,205358,-44842753,,
+Alt,salsanext_temporal_e2e,mask_history,0.00024830865784641887,2,-6,,
+Alt,salsanext_temporal_e2e,alternate_history,0.00017094574688014674,2,-3,,
+B,salsanext_temporal_delta_decoder_current_skips,mask_history,13.06357635388609,245818,9605,,
+B,salsanext_temporal_delta_decoder_current_skips,alternate_history,24.167111202603298,120596,-3392269,,
+C,salsanext_temporal_delta_decoder_temporal_skip,mask_history,17.67764460592341,336015,-52651,,
+C,salsanext_temporal_delta_decoder_temporal_skip,alternate_history,36.312077310322664,139145,-14232086,,
+C,salsanext_temporal_delta_decoder_temporal_skip,donor_at_skip_only,19.830976421549366,-120200,-2487350,-8329,True

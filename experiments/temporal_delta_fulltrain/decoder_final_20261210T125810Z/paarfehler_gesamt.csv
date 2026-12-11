@@ -1,0 +1,3 @@
+comparison,frames,first_only_tp,first_only_fp,ring_first_only_fp,background_first_only_fp,no_moving_gt_first_only_fp,moving_pixel_collision_first_only_fp,second_only_tp,second_only_fp,ring_second_only_fp,background_second_only_fp,no_moving_gt_second_only_fp,moving_pixel_collision_second_only_fp,both_tp,both_fp,ring_both_fp,background_both_fp,no_moving_gt_both_fp,moving_pixel_collision_both_fp
+A vs Alt,4063,171184,448381,233219,174061,23969,17132,308532,282624,17410,189292,33772,42150,869301,201552,34696,36185,4827,125844
+C vs B,4063,228167,188560,27070,127564,19324,14602,66677,86602,9272,49734,5893,21703,566184,126804,18719,37975,5149,64961
