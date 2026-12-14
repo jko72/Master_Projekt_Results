@@ -1,0 +1,7 @@
+event,epoch,optimizer_updates,model,mode,frames,tp_moving,fp_moving,fn_moving,tn_static,n_gt_valid,point_moving_iou,point_moving_precision,point_moving_recall,point_moving_f1,point_static_iou,point_miou,average_precision
+initial,0,0,salsanext_temporal_delta_decoder_current_skips_stride16,full,4,0,0,11705,459907,471612,0.0,0.0,0.0,0.0,0.9751808690194482,0.4875904345097241,0.02387047403705294
+initial,0,0,salsanext_temporal_delta_decoder_current_skips_stride16,mask_history,4,0,0,11705,459907,471612,0.0,0.0,0.0,0.0,0.9751808690194482,0.4875904345097241,0.023870345676833625
+initial,0,0,salsanext_temporal_delta_decoder_current_skips_stride16,alternate_history,4,0,0,11705,459907,471612,0.0,0.0,0.0,0.0,0.9751808690194482,0.4875904345097241,0.02387051847300368
+epoch_end,1,1,salsanext_temporal_delta_decoder_current_skips_stride16,full,4,0,0,11705,459907,471612,0.0,0.0,0.0,0.0,0.9751808690194482,0.4875904345097241,0.01920041895827617
+epoch_end,1,1,salsanext_temporal_delta_decoder_current_skips_stride16,mask_history,4,0,0,11705,459907,471612,0.0,0.0,0.0,0.0,0.9751808690194482,0.4875904345097241,0.019200477205502747
+epoch_end,1,1,salsanext_temporal_delta_decoder_current_skips_stride16,alternate_history,4,0,0,11705,459907,471612,0.0,0.0,0.0,0.0,0.9751808690194482,0.4875904345097241,0.019200452788099294

@@ -1,0 +1,3 @@
+event,epoch,optimizer_updates,model,correct_iou,correct_ap,correct_minus_alternate_history_iou_pp,correct_minus_alternate_history_tp,correct_minus_alternate_history_fp,correct_minus_mask_history_iou_pp,correct_minus_mask_history_tp,correct_minus_mask_history_fp
+initial,0,0,salsanext_temporal_delta_decoder_current_skips_stride16,0.0,0.02387047403705294,0.0,0,0,0.0,0,0
+epoch_end,1,1,salsanext_temporal_delta_decoder_current_skips_stride16,0.0,0.01920041895827617,0.0,0,0,0.0,0,0
