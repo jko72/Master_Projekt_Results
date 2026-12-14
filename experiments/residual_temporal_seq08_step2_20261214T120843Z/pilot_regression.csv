@@ -1,0 +1,12 @@
+check,expected,actual,difference,tolerance
+pilot_frames,35,35,0,0
+moving_pixels,76803,76803,0,0
+moving_low,483,483,0,0
+moving_middle,6735,6735,0,0
+moving_high,31830,31830,0,0
+moving_missing,37755,37755,0,0
+frame_001644_moving_missing,2865,2865,0,0
+A_moving_tp_missing,22810,22810,0,0
+A_frame_001644_tp_missing,2851,2851,0,0
+A_frame_002530_fp,1380,1380,0,0
+A_frame_002530_fp_raw_history_missing,1082,1082,0,0

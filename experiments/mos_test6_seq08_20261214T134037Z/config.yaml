@@ -1,0 +1,15 @@
+sequence: 08
+dataset_path: data/datasets/SemanticKitti/dataset/sequences
+reference_run: experiments/residual_temporal_seq08_step2_20261214T120843Z
+pilot_run: experiments/residual_temporal_exploration/seq08_20261214T101137Z
+output_root: experiments
+workers: 16
+raw_scan_cache_per_worker: 48
+thresholds:
+  low: 0.004103800747543573
+  high: 0.21650098264217377
+details:
+  1644:
+    roi: 1
+  2530:
+    roi: 1
